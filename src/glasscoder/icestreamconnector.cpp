@@ -461,7 +461,8 @@ void IceStreamConnector::ProcessHeader(IceStream *strm)
       f0=strm->accum.split(":",QString::SkipEmptyParts);
       if((f0.size()==2)&&(f0.at(0).trimmed()=="icy-metadata")) {
 	bool state=f0.at(1).trimmed().toUInt(&ok);
-	if(ok&&((contentType()=="audio/mpeg")||(contentType()=="audio/aacp"))) {
+	if(ok&&((contentType()=="audio/mpeg")||(contentType()=="audio/aacp")||
+		(contentType()=="audio/aac"))) {
 	  strm->setMetadataEnabled(state);
 	}
       }

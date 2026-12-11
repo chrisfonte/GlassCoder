@@ -1060,3 +1060,6 @@
 	fall back to a different AAC profile when the FDK-AAC library
 	rejected a parameter (for example, a library built without SBR/PS
 	support).
+2026-12-11 Chris Fonte <chris@fontasticllc.com>
+	* Added an 'AAC' [MPEG-4 AAC Low Complexity] audio format to
+	glasscoder(1), glassgui(1) and glasscommander(1).

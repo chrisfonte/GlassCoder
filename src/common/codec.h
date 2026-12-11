@@ -43,7 +43,7 @@ class Codec : public QObject
   Q_OBJECT;
  public:
   enum Type {TypeFdk=0,TypeMpegL2=1,TypeMpegL3=2,
-	     TypeVorbis=3,TypePcm16=4,TypeOpus=5,TypeLast=6};
+	     TypeVorbis=3,TypePcm16=4,TypeOpus=5,TypeAac=6,TypeLast=7};
   Codec(Codec::Type type,Ringbuffer *ring,QObject *parent=0);
   ~Codec();
   unsigned bitrate() const;

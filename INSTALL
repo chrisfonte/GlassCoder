@@ -33,7 +33,9 @@ at least one of each in order to build a functioning binary.
 CODECS
 ------
 FDK-AAC - Fraunhofer FDK AAC codec for Android.  A codec for generating
-MPEG-4 HE-AAC+ streams.  Available at https://github.com/mstorsjo/fdk-aac.
+AAC-LC and MPEG-4 HE-AAC+ streams.  HE-AAC+ requires a build of the
+library that includes SBR and PS support.  Available at
+https://github.com/mstorsjo/fdk-aac.
 
 LAME - MPEG-1 Layer III Encoder Library, v3.99.3 or later.  Needed for
 generating MPEG-1 Layer III ("MP3") streams.  Available at

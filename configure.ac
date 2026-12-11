@@ -60,7 +60,7 @@ AC_ARG_ENABLE(twolame,[  --disable-twolame       disable MPEG-1 Layer 2 support]
 		      [TWOLAME_DISABLED=yes],[])
 AC_ARG_ENABLE(lame,[  --disable-lame          disable MPEG-1 Layer 3 support],
 	      [LAME_DISABLED=yes],[]) 
-AC_ARG_ENABLE(fdkaac,[  --disable-fdkaac        disable MPEG-4 HE-AAC+ support],
+AC_ARG_ENABLE(fdkaac,[  --disable-fdkaac        disable AAC-LC and HE-AAC+ support],
 	      [FDKAAC_DISABLED=yes],[]) 
 AC_ARG_ENABLE(vorbis,[  --disable-vorbis        disable Ogg Vorbis support],
 	      [VORBIS_DISABLED=yes],[]) 
@@ -200,7 +200,7 @@ if test $LAME_FOUND ; then
 fi
 
 #
-# Check for Fraunhofer FDK (Optional, required for MPEG-4 AAC-HE support)
+# Check for Fraunhofer FDK (Optional, required for AAC-LC and HE-AAC+ support)
 #
 AC_CHECK_HEADER(fdk-aac/aacenc_lib.h,[FDKAAC_FOUND=yes],[])
 if test $FDKAAC_FOUND ; then
@@ -356,9 +356,9 @@ else
 AC_MSG_NOTICE("|                 MPEG-1 Layer 3 (via LAME) ... Yes   |")
 fi
 if test -z $USING_FDKAAC ; then
-AC_MSG_NOTICE("|               MPEG-4 HE-AAC+ (via FDKAAC) ... No    |")
+AC_MSG_NOTICE("|             AAC-LC / HE-AAC+ (via FDKAAC) ... No    |")
 else
-AC_MSG_NOTICE("|               MPEG-4 HE-AAC+ (via FDKAAC) ... Yes   |")
+AC_MSG_NOTICE("|             AAC-LC / HE-AAC+ (via FDKAAC) ... Yes   |")
 fi
 if test -z $USING_OPUS ; then
 AC_MSG_NOTICE("|         Ogg Opus (via libogg and libopus) ... No    |")

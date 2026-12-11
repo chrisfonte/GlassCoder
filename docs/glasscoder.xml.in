@@ -182,6 +182,20 @@
 	  <variablelist remap='TP'>
 	    <varlistentry>
 	      <term>
+		<userinput>AAC</userinput>
+	      </term>
+	      <listitem>
+		<para>
+		  MPEG-4 Advanced Audio Coding (Low Complexity Profile)
+		</para>
+	      </listitem>
+	    </varlistentry>
+	  </variablelist>
+	</blockquote> <!-- remap='RE' -->
+	<blockquote remap='RS'>
+	  <variablelist remap='TP'>
+	    <varlistentry>
+	      <term>
 		<userinput>AACP</userinput>
 	      </term>
 	      <listitem>

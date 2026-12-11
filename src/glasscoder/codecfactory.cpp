@@ -31,8 +31,9 @@ Codec *CodecFactory(Codec::Type type,Ringbuffer *ring,QObject *parent)
   Codec *cdc=NULL;
 
   switch(type) {
+  case Codec::TypeAac:
   case Codec::TypeFdk:
-    cdc=new FdkCodec(ring,parent);
+    cdc=new FdkCodec(type,ring,parent);
     break;
 
   case Codec::TypeMpegL2:
