@@ -70,6 +70,14 @@ CodecDialog::CodecDialog(const QString &caption,QWidget *parent)
   gui_codec_bitrate_box=new ComboBox(this);
 
   //
+  // MPEG-2 Signalling
+  //
+  gui_codec_mpeg2_check=new QCheckBox(this);
+  gui_codec_mpeg2_label=new QLabel(tr("Use MPEG-2 AAC signalling"),this);
+  gui_codec_mpeg2_label->setFont(label_font);
+  gui_codec_mpeg2_label->setAlignment(Qt::AlignLeft|Qt::AlignVCenter);
+
+  //
   // Close Button
   //
   gui_close_button=new QPushButton(tr("Close"),this);
@@ -83,7 +91,7 @@ CodecDialog::CodecDialog(const QString &caption,QWidget *parent)
 
 QSize CodecDialog::sizeHint() const
 {
-  return QSize(400,230-52);
+  return QSize(400,230-26);
 }
 
 
@@ -93,6 +101,9 @@ void CodecDialog::setControlsLocked(bool state)
   gui_codec_samplerate_box->setReadOnly(state);
   gui_codec_channels_box->setReadOnly(state);
   gui_codec_bitrate_box->setReadOnly(state);
+  gui_codec_mpeg2_check->
+    setEnabled((!state)&&(gui_codec_type_box->currentItemData().toInt()==
+			  Codec::TypeAac));
 }
 
 
@@ -116,6 +127,10 @@ void CodecDialog::resizeEvent(QResizeEvent *e)
   gui_codec_bitrate_box->setGeometry(160,ypos,150,24);
   ypos+=26;
 
+  gui_codec_mpeg2_check->setGeometry(160,ypos+5,15,15);
+  gui_codec_mpeg2_label->setGeometry(180,ypos+1,size().width()-190,24);
+  ypos+=26;
+
   ypos+=9;
 
   gui_close_button->setGeometry(size().width()-80,size().height()-50,70,40);
@@ -129,6 +144,8 @@ void CodecDialog::codecTypeChanged(int n)
   gui_codec_samplerate_box->clear();
   gui_codec_channels_box->clear();
   gui_codec_bitrate_box->clear();
+  gui_codec_mpeg2_check->setEnabled(type==Codec::TypeAac);
+  gui_codec_mpeg2_label->setEnabled(type==Codec::TypeAac);
 
   switch(type) {
   case Codec::TypeAac:
@@ -301,6 +318,9 @@ void CodecDialog::makeArgs(QStringList *args)
   args->push_back("--audio-channels="+QString().sprintf("%u",
 	     gui_codec_channels_box->
 		 itemData(gui_codec_channels_box->currentIndex()).toUInt()));
+  if((type==Codec::TypeAac)&&gui_codec_mpeg2_check->isChecked()) {
+    args->push_back("--audio-aac-mpeg2");
+  }
   switch(type) {
   case Codec::TypeMpegL2:
   case Codec::TypeMpegL3:
@@ -355,6 +375,8 @@ void CodecDialog::load(Profile *p)
     setCurrentItemData(p->intValue("GlassGui","AudioChannels"));
   gui_codec_bitrate_box->
     setCurrentItemData(p->intValue("GlassGui","AudioBitrate1"));
+  gui_codec_mpeg2_check->
+    setChecked(p->boolValue("GlassGui","AudioAacMpeg2"));
 }
 
 
@@ -369,5 +391,6 @@ void CodecDialog::save(FILE *f)
 	  gui_codec_channels_box->currentItemData().toUInt());
   fprintf(f,"AudioBitrate1=%u\n",
 	  gui_codec_bitrate_box->currentItemData().toUInt());
+  fprintf(f,"AudioAacMpeg2=%d\n",gui_codec_mpeg2_check->isChecked());
 }
 

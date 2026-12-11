@@ -91,6 +91,9 @@ QString FdkCodec::formatIdentifier() const
   // (see the summary at https://en.wikipedia.org/wiki/MPEG-4_Part_3)
   //
   if(fdk_type==Codec::TypeAac) {
+    if(mpeg2Signalling()) {
+      return QString("mp4a.67");
+    }
     return QString("mp4a.40.2");
   }
   return QString("mp4a.40.29");
@@ -179,6 +182,9 @@ bool FdkCodec::startCodec()
   }
   if(fdk_type==Codec::TypeAac) {
     aot=AOT_AAC_LC;   // MPEG-4 AAC Low Complexity
+    if(mpeg2Signalling()) {
+      aot=AOT_MP2_AAC_LC;   // MPEG-2 AAC Low Complexity
+    }
   }
   if(!SetParam(AACENC_AOT,aot,"audio object type")) {
     return false;

@@ -32,6 +32,7 @@ Config::Config()
 {
   unsigned num;
   bool ok=false;
+  audio_aac_mpeg2=false;
   audio_atomic_frames=false;
   audio_bitrate=0;
   audio_channels=MAX_AUDIO_CHANNELS;
@@ -70,6 +71,10 @@ Config::Config()
 
   CmdSwitch *cmd=new CmdSwitch("glasscoder",GLASSCODER_USAGE);
   for(unsigned i=0;i<cmd->keys();i++) {
+    if(cmd->key(i)=="--audio-aac-mpeg2") {
+      audio_aac_mpeg2=true;
+      cmd->setProcessed(i,true);
+    }
     if(cmd->key(i)=="--audio-atomic-frames") {
       audio_atomic_frames=true;
       cmd->setProcessed(i,true);
@@ -394,9 +399,19 @@ Config::Config()
     Log(LOG_ERR,"--audio-quality and --audio-bitrate are mutually exclusive");
     exit(256);
   }
+  if(audio_aac_mpeg2&&(audio_format!=Codec::TypeAac)) {
+    Log(LOG_ERR,"--audio-aac-mpeg2 requires --audio-format=AAC");
+    exit(256);
+  }
   if((audio_quality<0.0)&&(audio_bitrate==0)) {
     audio_bitrate=DEFAULT_AUDIO_BITRATE;
   }
+}
+
+
+bool Config::audioAacMpeg2() const
+{
+  return audio_aac_mpeg2;
 }
 
 
