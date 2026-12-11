@@ -59,7 +59,7 @@ HlsConnector::HlsConnector(Config *conf,QObject *parent)
   if(mkdtemp(tempdir)==NULL) {
     Log(LOG_ERR,QString().sprintf("unable to create temporary directory [%s]",
 				  strerror(errno)));
-    exit(256);
+    exit(1);
   }
   hls_temp_dir=new QDir(tempdir);
   Log(LOG_INFO,QString().sprintf("using working directory \"%s\"",
@@ -318,7 +318,7 @@ void HlsConnector::WritePlaylistFile()
 	QString().sprintf("unable to write playlist data to \"%s\" [%s]",
 	   (const char *)(hls_temp_dir->path()+"/"+
 			  hls_playlist_filename).toUtf8(),strerror(errno)));
-    exit(256);
+    exit(1);
   }
   fprintf(f,"#EXTM3U\n");
   fprintf(f,"#EXT-X-TARGETDURATION:%d\n",HLS_SEGMENT_SIZE);

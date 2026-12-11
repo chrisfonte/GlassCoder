@@ -114,13 +114,13 @@ void FileArchiveConnector::connectToHostConnector(const QUrl &url)
   //
   if(serverMountpoint().right(1)=="/") {
     Log(LOG_ERR,"invalid --server-url");
-    exit(256);
+    exit(1);
   }
   if((archive_fd=open(serverMountpoint().toUtf8(),O_WRONLY|O_TRUNC|O_CREAT,
 		   S_IRUSR|S_IWUSR|S_IRGRP|S_IROTH))<0) {
     Log(LOG_ERR,("unable to write to archive location \""+serverMountpoint()+
 		 "\" ["+strerror(errno)+"]").toUtf8());
-    exit(256);
+    exit(1);
   }
   close(archive_fd);
   archive_fd=-1;
