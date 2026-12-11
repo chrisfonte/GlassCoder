@@ -93,6 +93,8 @@ bool FdkCodec::startCodec()
 {
 #ifdef HAVE_FDKAAC
   AACENC_ERROR err;
+  UINT aot=0;
+  CHANNEL_MODE mode=MODE_INVALID;
 
   //
   // Sanity Checks
@@ -154,30 +156,62 @@ bool FdkCodec::startCodec()
 
   switch(channels()) {
   case 1:
-    aacEncoder_SetParam(fdk_encoder,AACENC_AOT,5);   // MPEG-4 HE-AAC
-    aacEncoder_SetParam(fdk_encoder,AACENC_CHANNELMODE,MODE_1);
+    aot=AOT_SBR;   // MPEG-4 HE-AAC
+    mode=MODE_1;
     break;
 
   case 2:
-    aacEncoder_SetParam(fdk_encoder,AACENC_AOT,29);  // MPEG-4 HE-AAC/PS
-    aacEncoder_SetParam(fdk_encoder,AACENC_CHANNELMODE,MODE_2);
+    aot=AOT_PS;    // MPEG-4 HE-AAC v2
+    mode=MODE_2;
     break;
 
   default:
     Log(LOG_ERR,"unsupported channel count");
     return false;
   }
-  aacEncoder_SetParam(fdk_encoder,AACENC_BITRATE,1000*bitrate());
-  aacEncoder_SetParam(fdk_encoder,AACENC_SAMPLERATE,streamSamplerate());
-  aacEncoder_SetParam(fdk_encoder,AACENC_AFTERBURNER,1);
-  aacEncoder_SetParam(fdk_encoder,AACENC_TRANSMUX,2);  // ADTS bitstream
+  if(!SetParam(AACENC_AOT,aot,"audio object type")) {
+    return false;
+  }
+  if(!SetParam(AACENC_CHANNELMODE,mode,"channel mode")) {
+    return false;
+  }
+  if(!SetParam(AACENC_BITRATE,1000*bitrate(),"bitrate")) {
+    return false;
+  }
+  if(!SetParam(AACENC_SAMPLERATE,streamSamplerate(),"sample rate")) {
+    return false;
+  }
+  if(!SetParam(AACENC_AFTERBURNER,1,"afterburner")) {
+    return false;
+  }
+  if(!SetParam(AACENC_TRANSMUX,TT_MP4_ADTS,"transport type")) {
+    return false;
+  }
 
   if((err=aacEncEncode(fdk_encoder,NULL,NULL,NULL,NULL))!=AACENC_OK) {
     Log(LOG_ERR,
 	QString().sprintf("unable to initialize encoder instance [0x%04X]",err));
     return false;
   }
-  aacEncInfo(fdk_encoder,&fdk_info);
+
+  //
+  // Verify that the encoder is using what we asked for
+  //
+  if(aacEncoder_GetParam(fdk_encoder,AACENC_AOT)!=aot) {
+    Log(LOG_ERR,
+	QString::asprintf("AAC encoder is using audio object type %u, not %u",
+			  aacEncoder_GetParam(fdk_encoder,AACENC_AOT),aot));
+    return false;
+  }
+  if(((err=aacEncInfo(fdk_encoder,&fdk_info))!=AACENC_OK)||
+     (fdk_info.frameLength==0)) {
+    Log(LOG_ERR,
+	QString::asprintf("unable to get encoder information [0x%04X]",err));
+    return false;
+  }
+  Log(LOG_INFO,
+      QString::asprintf("using AAC audio object type %u, %u bits/sec",
+			aot,aacEncoder_GetParam(fdk_encoder,AACENC_BITRATE)));
   return true;
 #else
   Log(LOG_ERR,"unsupported audio format (no build support)");
@@ -206,3 +240,25 @@ void FdkCodec::encodeData(Connector *conn,const float *pcm,int frames)
   }
 #endif  // HAVE_FDKAAC
 }
+
+
+#ifdef HAVE_FDKAAC
+bool FdkCodec::SetParam(const AACENC_PARAM param,const UINT value,
+			const QString &name)
+{
+  //
+  // The library refuses settings it does not support (for example, the
+  // SBR/PS object types in builds that omit them).  Ignoring that would
+  // silently produce a stream in a different format than was requested.
+  //
+  AACENC_ERROR err;
+
+  if((err=aacEncoder_SetParam(fdk_encoder,param,value))!=AACENC_OK) {
+    Log(LOG_ERR,
+	QString::asprintf("AAC encoder rejected %s value %u [0x%04X]",
+			  (const char *)name.toUtf8(),value,err));
+    return false;
+  }
+  return true;
+}
+#endif  // HAVE_FDKAAC

@@ -45,6 +45,8 @@ class FdkCodec : public Codec
 
  private:
 #ifdef HAVE_FDKAAC
+  bool SetParam(const AACENC_PARAM param,const UINT value,
+		const QString &name);
   void *fdk_handle;
   HANDLE_AACENCODER fdk_encoder;
   AACENC_ERROR (*aacEncOpen)(HANDLE_AACENCODER *,const UINT,const UINT);

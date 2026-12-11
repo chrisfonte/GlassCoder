@@ -1055,3 +1055,8 @@
 	* Updated the package version to 2.0.0rc3.
 2022-06-25 Fred Gleason <fredg@paravelsystems.com>
 	* Updated the package version to 2.0.1.
+2026-12-11 Chris Fonte <chris@fontasticllc.com>
+	* Fixed a bug in glasscoder(1) that caused the AACP codec to silently
+	fall back to a different AAC profile when the FDK-AAC library
+	rejected a parameter (for example, a library built without SBR/PS
+	support).
