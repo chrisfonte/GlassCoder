@@ -1092,3 +1092,7 @@
 	* Added a 'Show Meters' checkbox to glasscommander(1).
 2025-04-04 Fred Gleason <fredg@paravelsystems.com>
 	* Incremented the package version to 2.1.0int2.
+2026-12-11 Chris Fonte <chris@fontasticllc.com>
+	* Fixed a bug in glasscoder(1) that caused the IceStreamer server to
+	ignore the 'Icy-MetaData' and 'Authorization' request headers unless
+	they matched a particular letter case.
