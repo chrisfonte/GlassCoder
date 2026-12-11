@@ -86,7 +86,7 @@ Config::Config()
       }
       else {
 	Log(LOG_ERR,"invalid --audio-bitrate value");
-	exit(256);
+	exit(1);
       }
       cmd->setProcessed(i,true);
     }
@@ -94,7 +94,7 @@ Config::Config()
       audio_channels=cmd->value(i).toUInt(&ok);
       if((!ok)||(audio_channels==0)||(audio_channels>MAX_AUDIO_CHANNELS)) {
 	Log(LOG_ERR,"invalid --audio-channels value");
-	exit(256);
+	exit(1);
       }
       cmd->setProcessed(i,true);
     }
@@ -119,14 +119,14 @@ Config::Config()
 	Log(LOG_ERR,
 	    QString().sprintf("unknown --audio-format value \"%s\"",
 			      (const char *)cmd->value(i).toUtf8()));
-	exit(256);
+	exit(1);
       }
     }
     if(cmd->key(i)=="--audio-quality") {
       audio_quality=cmd->value(i).toDouble(&ok);
       if((!ok)||(audio_quality<0.0)||(audio_quality>1.0)) {
 	Log(LOG_ERR,"invalid --audio-quality value");
-	exit(256);
+	exit(1);
       }
       cmd->setProcessed(i,true);
     }
@@ -134,7 +134,7 @@ Config::Config()
       audio_samplerate=cmd->value(i).toUInt(&ok);
       if(!ok) {
 	Log(LOG_ERR,"invalid --audio-samplerate value");
-	exit(256);
+	exit(1);
       }
       cmd->setProcessed(i,true);
     }
@@ -185,7 +185,7 @@ Config::Config()
       metadata_port=cmd->value(i).toUInt(&ok);
       if((!ok)||(metadata_port>0xFFFF)) {
 	Log(LOG_ERR,"invalid --metadata-port argument");
-	exit(256);
+	exit(1);
       }
       cmd->setProcessed(i,true);
     }
@@ -212,7 +212,7 @@ Config::Config()
       server_max_connections=cmd->value(i).toInt(&ok);
       if((!ok)||(server_max_connections<0)) {
 	Log(LOG_ERR,"invalid argument for --server-max-connections");
-	exit(256);
+	exit(1);
       }
       cmd->setProcessed(i,true);
     }
@@ -234,7 +234,7 @@ Config::Config()
 	if(server_url.port()<0) {
 	  Log(LOG_ERR,
 	      "unknown/unsupported URL scheme \""+server_url.scheme()+"\"");
-	  exit(256);
+	  exit(1);
 	}
       }
       if(cmd->value(i).right(1)=="/") {
@@ -248,7 +248,7 @@ Config::Config()
       cmd->setProcessed(i,true);
       if(!server_url.isValid()) {
 	Log(LOG_ERR,"invalid argument for --server-url");
-	exit(256);
+	exit(1);
       }
       cmd->setProcessed(i,true);
     }
@@ -269,7 +269,7 @@ Config::Config()
       if((!ok)||(server_start_connections<0)) {
 	Log(LOG_ERR,"invalid --server-start-connections value \""+
 	    cmd->value(i)+"\"");
-	exit(256);
+	exit(1);
       }
       cmd->setProcessed(i,true);
     }
@@ -285,7 +285,7 @@ Config::Config()
 	Log(LOG_ERR,
 	    QString().sprintf("unknown --server-type value \"%s\"",
 			      (const char *)cmd->value(i).toUtf8()));
-	exit(256);
+	exit(1);
       }
     }
     if(cmd->key(i)=="--server-pipe") {
@@ -328,7 +328,7 @@ Config::Config()
       stream_timestamp_offset=cmd->value(i).toInt(&ok);
       if(!ok) {
 	fprintf(stderr,"invalid --stream-timestamp-offset\n");
-	exit(256);
+	exit(1);
       }
       cmd->setProcessed(i,true);
     }
@@ -353,7 +353,7 @@ Config::Config()
     Profile *p=new Profile();
     if(!p->setSource(credentials_file)) {
       Log(LOG_ERR,"credentials file not found");
-      exit(256);
+      exit(1);
     }
     server_username=p->stringValue("Credentials","Username");
     server_password=p->stringValue("Credentials","Password");
@@ -372,7 +372,7 @@ Config::Config()
       Log(LOG_ERR,
 	  QString().sprintf("glasscoder: unknown/inappropriate option \"%s\"",
 			    (const char *)device_keys[i].toUtf8()));
-      exit(256);
+      exit(1);
     }
   }
 
@@ -393,15 +393,15 @@ Config::Config()
   //
   if(Connector::requiresServerUrl(server_type)&&server_url.isEmpty()) {
     Log(LOG_ERR,"missing --server-url parameter");
-    exit(256);
+    exit(1);
   }
   if((audio_quality>=0.0)&&(audio_bitrate>0)) {
     Log(LOG_ERR,"--audio-quality and --audio-bitrate are mutually exclusive");
-    exit(256);
+    exit(1);
   }
   if(audio_aac_mpeg2&&(audio_format!=Codec::TypeAac)) {
     Log(LOG_ERR,"--audio-aac-mpeg2 requires --audio-format=AAC");
-    exit(256);
+    exit(1);
   }
   if((audio_quality<0.0)&&(audio_bitrate==0)) {
     audio_bitrate=DEFAULT_AUDIO_BITRATE;

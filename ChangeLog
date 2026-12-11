@@ -1067,3 +1067,6 @@
 	* Added an '--audio-aac-mpeg2' option to glasscoder(1), and a
 	matching 'Use MPEG-2 AAC signalling' control to glassgui(1) and
 	glasscommander(1).
+2026-12-11 Chris Fonte <chris@fontasticllc.com>
+	* Fixed a bug in glasscoder(1) that caused it to return a zero exit
+	code after a fatal error.

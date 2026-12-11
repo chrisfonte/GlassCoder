@@ -109,7 +109,7 @@ NetConveyor::NetConveyor(Config *conf,QObject *parent)
   if(mkdtemp(tempdir)==NULL) {
     syslog(LOG_ERR,"unable to create temporary directory [%s]",
 	   strerror(errno));
-    exit(256);
+    exit(1);
   }
   conv_temp_dir=new QDir(tempdir);
 

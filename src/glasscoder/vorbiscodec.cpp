@@ -335,7 +335,7 @@ void VorbisCodec::encodeData(Connector *conn,const float *pcm,int frames)
 
   if((vorbis=vorbis_analysis_buffer(&vorbis_vorbis_dsp,frames))==NULL) {
     Log(LOG_ERR,"unable to allocate stream buffer");
-    exit(256);
+    exit(1);
   }
   for(int i=0;i<frames;i++) {
     for(unsigned j=0;j<channels();j++) {
