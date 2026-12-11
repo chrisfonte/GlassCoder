@@ -241,7 +241,7 @@ void IceConnector::conveyorError(const QUrl &url,
       QString().sprintf("curl(1) process error: %d, cmd: \"curl %s\"",err,
 			(const char *)args.join(" ").toUtf8()));
   setConnected(false);
-  exit(256);
+  exit(1);
 }
 
 

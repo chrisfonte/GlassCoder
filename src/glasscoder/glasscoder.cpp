@@ -60,7 +60,7 @@ MainObject::MainObject(QObject *parent)
   sir_config=new Config();
 
   if(!StartAudioDevice()) {
-    exit(256);
+    exit(1);
   }
 
   //
@@ -86,7 +86,7 @@ MainObject::MainObject(QObject *parent)
     if(!sir_meta_server->listen(sir_config->metadataPort())) {
       Log(LOG_ERR,QString().sprintf("unable to bind port %u",
 				    sir_config->metadataPort()));
-      exit(256);
+      exit(1);
     }
   }
 
@@ -94,7 +94,7 @@ MainObject::MainObject(QObject *parent)
   // Start Server Connection
   //
   if(!StartSingleStream()) {
-    exit(256);
+    exit(1);
   }
 
   //
@@ -224,18 +224,18 @@ bool MainObject::StartAudioDevice()
     Log(LOG_ERR,
 	QString().sprintf("%s devices not supported",
 	    (const char *)AudioDevice::deviceTypeText(sir_config->audioDevice()).toUtf8()));
-    exit(256);
+    exit(1);
   }
   connect(sir_audio_device,SIGNAL(hasStopped()),
 	  this,SLOT(audioDeviceStoppedData()));
   if(!sir_audio_device->processOptions(&err,sir_config->deviceKeys(),
 				       sir_config->deviceValues())) {
     Log(LOG_ERR,err);
-    exit(256);
+    exit(1);
   }
   if(!sir_audio_device->start(&err)) {
     Log(LOG_ERR,err);
-    exit(256);
+    exit(1);
   }
   sir_meter_timer=new QTimer(this);
   connect(sir_meter_timer,SIGNAL(timeout()),this,SLOT(meterData()));

@@ -323,18 +323,18 @@ void IceStreamConnector::connectToHostConnector(const QUrl &url)
     if(!iceserv_socket_server->listen(serverPipe())) {
       fprintf(stderr,"glasscoder: unable to create server pipe [%s]\n",
 	      strerror(errno));
-      exit(256);
+      exit(1);
     }
   }
   if(!url.host().isEmpty()) {
     if(!addr.setAddress(url.host())) {
       fprintf(stderr,"glasscoder: invalid interface address in URL\n");
-      exit(256);
+      exit(1);
     }
     if(!iceserv_server->listen(addr,url.port())) {
       fprintf(stderr,"glasscoder: unable to bind TCP port %u\n",
 	      0xFFFF&url.port());
-      exit(256);
+      exit(1);
     }
   }
   setConnected(true);
