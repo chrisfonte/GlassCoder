@@ -36,6 +36,7 @@ class Config
  public:
   enum ExitCode {ExitOk=0,ExitRetry=1,ExitFatal=2};
   Config();
+  bool audioAacMpeg2() const;
   bool audioAtomicFrames() const;
   unsigned audioBitrate() const;
   unsigned audioChannels() const;
@@ -84,6 +85,7 @@ class Config
   //
   // Audio Arguments
   //
+  bool audio_aac_mpeg2;
   bool audio_atomic_frames;
   unsigned audio_bitrate;
   unsigned audio_channels;

@@ -60,6 +60,21 @@
   <variablelist remap='TP'>
     <varlistentry>
       <term>
+	<option>--audio-aac-mpeg2</option>
+      </term>
+      <listitem>
+	<para>
+	  Encode using the MPEG-2 AAC Low Complexity object type, which
+	  marks the stream as MPEG-2 rather than MPEG-4 AAC in its ADTS
+	  headers.  Useful for matching an existing stream for hardware
+	  decoders that are sensitive to the ADTS ID bit.  Valid only with
+	  <option>--audio-format=</option><userinput>AAC</userinput>.
+	</para>
+      </listitem>
+    </varlistentry>
+
+    <varlistentry>
+      <term>
 	<option>--audio-atomic-frames</option>
       </term>
       <listitem>

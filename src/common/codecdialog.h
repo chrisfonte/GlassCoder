@@ -23,6 +23,7 @@
 
 #include <stdio.h>
 
+#include <QCheckBox>
 #include <QDialog>
 #include <QLabel>
 #include <QPushButton>
@@ -62,6 +63,8 @@ class CodecDialog : public QDialog
   ComboBox *gui_codec_channels_box;
   QLabel *gui_codec_bitrate_label;
   ComboBox *gui_codec_bitrate_box;
+  QCheckBox *gui_codec_mpeg2_check;
+  QLabel *gui_codec_mpeg2_label;
   QPushButton *gui_close_button;
   QString gui_caption;
 };

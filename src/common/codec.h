@@ -58,6 +58,8 @@ class Codec : public QObject
   void setStreamSamplerate(unsigned rate);
   bool completeFrames() const;
   void setCompleteFrames(bool state);
+  bool mpeg2Signalling() const;
+  void setMpeg2Signalling(bool state);
   virtual QByteArray streamPrologue() const;
   virtual bool isAvailable() const=0;
   virtual QString contentType() const=0;
@@ -86,6 +88,7 @@ class Codec : public QObject
   unsigned codec_source_samplerate;
   unsigned codec_stream_samplerate;
   bool codec_complete_frames;
+  bool codec_mpeg2_signalling;
   SRC_STATE *codec_src_state;
   SRC_DATA *codec_src_data;
   float *codec_pcm_in;

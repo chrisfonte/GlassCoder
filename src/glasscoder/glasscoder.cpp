@@ -267,6 +267,7 @@ bool MainObject::StartCodec()
   sir_codec->setSourceSamplerate(sir_audio_device->deviceSamplerate());
   sir_codec->setStreamSamplerate(sir_config->audioSamplerate());
   sir_codec->setCompleteFrames(sir_config->audioAtomicFrames());
+  sir_codec->setMpeg2Signalling(sir_config->audioAacMpeg2());
 
   return sir_codec->start();
 }

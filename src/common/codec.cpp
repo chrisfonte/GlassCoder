@@ -30,6 +30,7 @@ Codec::Codec(Codec::Type type,Ringbuffer *ring,QObject *parent)
   codec_source_samplerate=48000;
   codec_stream_samplerate=48000;
   codec_complete_frames=false;
+  codec_mpeg2_signalling=false;
   codec_ring2=NULL;
 }
 
@@ -117,6 +118,18 @@ bool Codec::completeFrames() const
 void Codec::setCompleteFrames(bool state)
 {
   codec_complete_frames=state;
+}
+
+
+bool Codec::mpeg2Signalling() const
+{
+  return codec_mpeg2_signalling;
+}
+
+
+void Codec::setMpeg2Signalling(bool state)
+{
+  codec_mpeg2_signalling=state;
 }
 
 
