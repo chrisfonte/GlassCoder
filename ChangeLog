@@ -1107,3 +1107,7 @@
 2026-12-11 Chris Fonte <chris@fontasticllc.com>
 	* Fixed a bug in glasscoder(1) that caused it to return a zero exit
 	code after a fatal error.
+2026-12-11 Chris Fonte <chris@fontasticllc.com>
+	* Fixed a bug in glasscoder(1) that caused the IceStreamer server to
+	ignore the 'Icy-MetaData' and 'Authorization' request headers unless
+	they matched a particular letter case.

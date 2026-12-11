@@ -459,14 +459,15 @@ void IceStreamConnector::ProcessHeader(IceStream *strm)
     }
     else {
       f0=strm->accum.split(":",QString::SkipEmptyParts);
-      if((f0.size()==2)&&(f0.at(0).trimmed()=="icy-metadata")) {
+      if((f0.size()==2)&&(f0.at(0).trimmed().toLower()=="icy-metadata")) {
 	bool state=f0.at(1).trimmed().toUInt(&ok);
 	if(ok&&((contentType()=="audio/mpeg")||(contentType()=="audio/aacp")||
 		(contentType()=="audio/aac"))) {
 	  strm->setMetadataEnabled(state);
 	}
       }
-      if((f0.size()==2)&&(f0.at(0).trimmed()=="Authorization")) {
+      if((f0.size()==2)&&
+	 (f0.at(0).trimmed().toLower()=="authorization")) {
 	f1=f0.at(1).trimmed().split(" ");
 	if((f1.size()==2)&&(f1.at(0).toLower()=="basic")) {
 	  strm->setAuthenticated(f1.at(1)==serverBasicAuthString());
