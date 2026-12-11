@@ -131,6 +131,7 @@ void CodecDialog::codecTypeChanged(int n)
   gui_codec_bitrate_box->clear();
 
   switch(type) {
+  case Codec::TypeAac:
   case Codec::TypeFdk:
   case Codec::TypeMpegL2:
   case Codec::TypeMpegL3:
@@ -198,6 +199,20 @@ void CodecDialog::codecSamplerateChanged(int n)
 
   gui_codec_bitrate_box->clear();
   switch(type) {
+  case Codec::TypeAac:
+    gui_codec_bitrate_box->insertItem(-1,"32 kbits/sec",32);
+    gui_codec_bitrate_box->insertItem(-1,"48 kbits/sec",48);
+    gui_codec_bitrate_box->insertItem(-1,"64 kbits/sec",64);
+    gui_codec_bitrate_box->insertItem(-1,"80 kbits/sec",80);
+    gui_codec_bitrate_box->insertItem(-1,"96 kbits/sec",96);
+    gui_codec_bitrate_box->insertItem(-1,"112 kbits/sec",112);
+    gui_codec_bitrate_box->insertItem(-1,"128 kbits/sec",128);
+    gui_codec_bitrate_box->insertItem(-1,"160 kbits/sec",160);
+    gui_codec_bitrate_box->insertItem(-1,"192 kbits/sec",192);
+    gui_codec_bitrate_box->insertItem(-1,"256 kbits/sec",256);
+    gui_codec_bitrate_box->insertItem(-1,"320 kbits/sec",320);
+    break;
+
   case Codec::TypeFdk:
     gui_codec_bitrate_box->insertItem(-1,"16 kbits/sec",16);
     gui_codec_bitrate_box->insertItem(-1,"24 kbits/sec",24);
@@ -289,6 +304,7 @@ void CodecDialog::makeArgs(QStringList *args)
   switch(type) {
   case Codec::TypeMpegL2:
   case Codec::TypeMpegL3:
+  case Codec::TypeAac:
   case Codec::TypeFdk:
   case Codec::TypeOpus:
   case Codec::TypeLast:

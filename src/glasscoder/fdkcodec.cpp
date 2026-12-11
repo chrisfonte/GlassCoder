@@ -1,6 +1,7 @@
 // fdkcodec.cpp
 //
-// Codec class for MPEG-4 Advanced Audio Coding High Efficiency Profile
+// Codec class for MPEG-4 Advanced Audio Coding, Low Complexity and
+// High Efficiency Profiles
 //
 //   (C) Copyright 2014-2020 Fred Gleason <fredg@paravelsystems.com>
 //
@@ -23,9 +24,10 @@
 #include "fdkcodec.h"
 #include "logging.h"
 
-FdkCodec::FdkCodec(Ringbuffer *ring,QObject *parent)
-  : Codec(Codec::TypeFdk,ring,parent)
+FdkCodec::FdkCodec(Codec::Type type,Ringbuffer *ring,QObject *parent)
+  : Codec(type,ring,parent)
 {
+  fdk_type=type;
 #ifdef HAVE_FDKAAC
   fdk_input_buffer=NULL;
   fdk_output_buffer=NULL;
@@ -59,6 +61,9 @@ bool FdkCodec::isAvailable() const
 
 QString FdkCodec::contentType() const
 {
+  if(fdk_type==Codec::TypeAac) {
+    return "audio/aac";
+  }
   return "audio/aacp";
 }
 
@@ -85,6 +90,9 @@ QString FdkCodec::formatIdentifier() const
   // From ISO/IEC 14496-3
   // (see the summary at https://en.wikipedia.org/wiki/MPEG-4_Part_3)
   //
+  if(fdk_type==Codec::TypeAac) {
+    return QString("mp4a.40.2");
+  }
   return QString("mp4a.40.29");
 }
 
@@ -168,6 +176,9 @@ bool FdkCodec::startCodec()
   default:
     Log(LOG_ERR,"unsupported channel count");
     return false;
+  }
+  if(fdk_type==Codec::TypeAac) {
+    aot=AOT_AAC_LC;   // MPEG-4 AAC Low Complexity
   }
   if(!SetParam(AACENC_AOT,aot,"audio object type")) {
     return false;

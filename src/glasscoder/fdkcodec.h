@@ -1,6 +1,7 @@
 // fdkcodec.h
 //
-// Codec class for MPEG-4 Advanced Audio Coding High Efficiency Profile v2
+// Codec class for MPEG-4 Advanced Audio Coding, Low Complexity and
+// High Efficiency Profiles
 //
 //   (C) Copyright 2015 Fred Gleason <fredg@paravelsystems.com>
 //
@@ -31,7 +32,7 @@ class FdkCodec : public Codec
 {
   Q_OBJECT;
  public:
-  FdkCodec(Ringbuffer *ring,QObject *parent=0);
+  FdkCodec(Codec::Type type,Ringbuffer *ring,QObject *parent=0);
   ~FdkCodec();
   bool isAvailable() const;
   QString contentType() const;
@@ -44,6 +45,7 @@ class FdkCodec : public Codec
   void encodeData(Connector *conn,const float *pcm,int frames);
 
  private:
+  Codec::Type fdk_type;
 #ifdef HAVE_FDKAAC
   bool SetParam(const AACENC_PARAM param,const UINT value,
 		const QString &name);
